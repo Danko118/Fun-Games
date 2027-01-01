@@ -1,0 +1,13 @@
+{
+  "id": "wheel",
+  "name": "Колесо фортуны / Lucky Wheel",
+  "description": "Крутите колесо с именами участников или введите свои варианты по одному на строку. Spin for a participant or enter your own options, one per line.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "tool",
+  "min_players": 1,
+  "max_players": 32,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}

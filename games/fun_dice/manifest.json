@@ -1,0 +1,13 @@
+{
+  "id": "fun_dice",
+  "name": "Кубики / Dice",
+  "description": "Бросайте кубики по очереди или в любом порядке. На экране видны сумма и автор броска. Roll whenever you like. Everyone sees the total and the roller.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "tool",
+  "min_players": 1,
+  "max_players": 32,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}

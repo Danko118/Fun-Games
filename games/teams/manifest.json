@@ -1,0 +1,13 @@
+{
+  "id": "teams",
+  "name": "Генератор команд / Team Shuffle",
+  "description": "Перемешайте участников. Размеры команд отличаются максимум на одного человека. Shuffle participants into teams with sizes differing by at most one.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "tool",
+  "min_players": 2,
+  "max_players": 64,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}

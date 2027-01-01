@@ -1,0 +1,13 @@
+{
+  "id": "relayink",
+  "name": "Испорченный рисунок / Ink Relay",
+  "description": "Напишите фразу. Затем чередуйте рисунки и подписи. В конце смотрите все цепочки вместе. Очко за каждый выполненный шаг. Write a phrase, then alternate sketches and captions. Watch every chain together. Score one per completed step.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 4,
+  "max_players": 12,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}

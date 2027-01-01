@@ -1,0 +1,15 @@
+{
+  "id": "fuse",
+  "name": "Передай бомбу / Pass the Bomb",
+  "description": "Ответь вслух и передай заряд до взрыва. Потеря всех жизней означает выбывание. Answer aloud and pass before the blast. Lose all lives and you are out.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 2,
+  "max_players": 16,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

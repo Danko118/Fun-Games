@@ -1,0 +1,162 @@
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+const url = process.argv[2];
+const click = (p, name) =>
+  p.getByRole("button", { name, exact: true }).first().click();
+async function run(browser) {
+  const errors = [],
+    frames = new Map();
+  async function page(width, height) {
+    const p = await browser.newPage({
+      locale: "ru-RU",
+      viewport: { width, height },
+    });
+    p.setDefaultTimeout(6000);
+    p.on("pageerror", (e) => errors.push(e.message));
+    frames.set(p, []);
+    p.on("websocket", (ws) =>
+      ws.on("framereceived", ({ payload }) =>
+        frames.get(p).push(JSON.parse(payload)),
+      ),
+    );
+    return p;
+  }
+  const host = await page(1320, 900),
+    tv = await page(1440, 810);
+  const guests = await Promise.all([1, 2, 3].map(() => page(390, 844)));
+  const players = [host, ...guests],
+    all = [...players, tv],
+    names = ["Danko", "Арина", "Макс", "Катя"];
+  await host.goto(url);
+  await host.locator("input").fill(names[0]);
+  await click(host, "Создать сессию");
+  await host.locator(".player").first().waitFor();
+  const id = new URL(host.url()).searchParams.get("join");
+  assert(id);
+  const get = async (path = "") =>
+    (await host.request.get(url + "/api/sessions/" + id + path)).json();
+  for (const [i, p] of guests.entries()) {
+    await p.goto(url + "?join=" + id);
+    await p.locator("input").fill(names[i + 1]);
+    await click(p, "Войти в лобби");
+    await host
+      .locator(".player")
+      .nth(i + 1)
+      .waitFor();
+  }
+  const room = await get(),
+    ids = names.map((n) => room.players.find((p) => p.display_name === n).id);
+  await tv.goto(url + "?tv=" + room.tv_code);
+  await tv.locator(".tvRanks .row").first().waitFor();
+  for (const [i, title] of [
+    "Передай бомбу",
+    "Кто шпион?",
+    "Карты против всех",
+    "Испорченный рисунок",
+    "Король вечеринки",
+    "Кубики",
+    "Колесо фортуны",
+    "Генератор команд",
+  ].entries()) {
+    console.log(title);
+    const tool = i > 4;
+    await host.locator(".kindSwitch button").nth(+tool).click();
+    await click(host, tool ? "Все инструменты" : "Все игры");
+    await host
+      .locator(".libraryCard")
+      .filter({ hasText: title })
+      .first()
+      .click();
+    await click(host, tool ? "Запустить инструмент" : "Начать игру");
+    await Promise.all(
+      all.map((p) =>
+        p.locator(".studio strong").filter({ hasText: title }).waitFor(),
+      ),
+    );
+    const play = (p) => p.locator(".studio .play");
+    if (i === 0) {
+      const holder = players.find((p) =>
+        frames
+          .get(p)
+          .some(
+            (f) =>
+              f.type === "game.state" &&
+              f.payload.turn === ids[players.indexOf(p)],
+          ),
+      );
+      assert(holder);
+      await click(holder, "Передать");
+      await play(holder).locator("button").waitFor({ state: "detached" });
+    }
+    if (i === 1) {
+      await click(host, "Показать секрет");
+      const secret = await host.locator(".secret p").textContent();
+      await host.reload();
+      await click(host, "Показать секрет");
+      assert.equal(await host.locator(".secret p").textContent(), secret);
+    }
+    if (i === 2) {
+      for (const p of guests) await play(p).locator("button").first().click();
+      await play(host).locator("button").nth(2).click();
+      await play(tv)
+        .getByText(/.+ · .+/)
+        .first()
+        .waitFor();
+    }
+    if (i === 3) {
+      for (const [j, p] of players.entries()) {
+        await play(p)
+          .locator("input")
+          .fill("Кот " + j);
+        await click(p, "Отправить");
+      }
+      await play(host).locator("canvas").waitFor();
+      await play(host).getByText("Кот 3").waitFor();
+    }
+    if (i === 4) {
+      for (const p of players) await play(p).locator("button").first().click();
+      await play(tv).getByText(/♛/).waitFor();
+    }
+    if (i === 5) {
+      await click(host, "Бросить");
+      await play(tv).locator(".dice img").nth(1).waitFor();
+    }
+    if (i === 6) {
+      await click(host, "Крутить");
+      await play(tv).locator("h2").waitFor();
+    }
+    if (i === 7) {
+      await click(host, "Перемешать");
+      await play(tv).locator("li").nth(3).waitFor();
+    }
+    assert(
+      !frames
+        .get(tv)
+        .some((f) =>
+          /"(hand|secret|previous|votes)"\s*:/.test(
+            JSON.stringify(f.game_state || {}),
+          ),
+        ),
+    );
+    await click(host, tool ? "Закрыть инструмент" : "Остановить игру");
+    await click(host, "Подтвердить");
+    await host.locator(".kindSwitch").waitFor();
+  }
+  assert.deepEqual(errors, []);
+  assert.deepEqual((await get("/results")).results, []);
+  console.log("8 modules PASS");
+}
+(async () => {
+  const browser = await chromium.launch({
+    channel: process.env.BROWSER || "chrome",
+    headless: true,
+  });
+  try {
+    await run(browser);
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

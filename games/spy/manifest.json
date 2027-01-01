@@ -1,0 +1,15 @@
+{
+  "id": "spy",
+  "name": "Кто шпион? / Spot the Spy",
+  "description": "Открой роль. По очереди задавайте вопросы о месте. Большинство должно разоблачить шпиона. Check your role. Ask each other about the location. A strict majority must identify the spy.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 3,
+  "max_players": 16,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}
