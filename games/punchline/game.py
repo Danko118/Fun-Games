@@ -74,13 +74,20 @@ class Game:
         c.set_timer(60)
 
     def move(self, p, x, c):
-        check(type(x) is int)
         if self.mode == "play":
-            check(p in self.hands and p not in self.played and 0 <= x < 5)
-            self.played[p] = self.hands[p][x]
+            check(p in self.hands and p not in self.played)
+            if isinstance(x, str):
+                text = " ".join(x.split())
+                check(1 <= len(text) <= 180 and any(ch.isprintable() and not ch.isspace() for ch in text))
+                # Keep the same bilingual shape as a card for every viewer.
+                self.played[p] = [text, text]
+            else:
+                check(type(x) is int and 0 <= x < len(self.hands[p]))
+                self.played[p] = self.hands[p][x]
             if len(self.played) == len(self.hands):
                 self.on_timeout(c)
         else:
+            check(type(x) is int)
             check(self.mode == "judge" and p == self.judge and 0 <= x < len(self.order))
             self.winner = self.order[x]
             self.points[self.winner] += 1

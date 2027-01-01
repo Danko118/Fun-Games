@@ -89,6 +89,24 @@ class Pack(unittest.TestCase):
         self.advance()
         self.assertEqual(self.result().winners, [winner])
 
+    def test_custom_answer(self):
+        g = self.start("punchline", rounds=1)
+        for invalid in ("", "   ", "a" * 181, ["a"], None, True):
+            self.assertRaises(ValueError, self.act, "b", invalid)
+        self.assertRaises(ValueError, self.act, "a", "Judge")
+        self.act("b", "  свой  ответ  ")
+        self.assertEqual(self.state()["choices"], [])
+        self.assertEqual(g.private_state("b", self.ctx)["hand"], [])
+        self.assertRaises(ValueError, self.act, "b", 0)
+        self.act("c", 1)
+        self.act("d", "a" * 180)
+        idx = self.state()["choices"].index(["свой ответ"] * 2)
+        self.assertIsNone(self.state()["winner"])
+        self.assertRaises(ValueError, self.act, "a", "0")
+        self.act("a", idx)
+        self.advance()
+        self.assertEqual(self.result().winners, ["b"])
+
     def test_chain(self):
         g = self.start("relayink")
         line = [[[0, 0], [1, 1]]]

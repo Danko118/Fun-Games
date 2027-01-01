@@ -96,12 +96,23 @@ async function run(browser) {
       assert.equal(await host.locator(".secret p").textContent(), secret);
     }
     if (i === 2) {
-      for (const p of guests) await play(p).locator("button").first().click();
-      await play(host).locator("button").nth(2).click();
-      await play(tv)
-        .getByText(/.+ · .+/)
-        .first()
-        .waitFor();
+      const custom = "Розовый гусь $&";
+      const field = play(guests[0]).getByLabel("Свой ответ");
+      await field.fill(custom);
+      await play(guests[1]).locator("button").first().click();
+      await play(host).getByText("1 / 3").waitFor();
+      assert.equal(await field.inputValue(), custom);
+      await click(guests[0], "Отправить");
+      await play(guests[0]).getByText("Ответ принят").waitFor();
+      await play(host).getByText("2 / 3").waitFor();
+      for (const viewer of [host, tv]) {
+        assert(!JSON.stringify(frames.get(viewer)).includes(custom));
+      }
+      await play(guests[2]).locator("button").first().click();
+      await play(tv).getByText(custom, { exact: true }).waitFor();
+      await click(host, custom);
+      await play(tv).locator("h2").filter({ hasText: custom }).waitFor();
+      await play(tv).getByText(names[1], { exact: true }).first().waitFor();
     }
     if (i === 3) {
       for (const [j, p] of players.entries()) {

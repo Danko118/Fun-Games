@@ -55,7 +55,7 @@ export function mount(root, { ui, send, language, asset }) {
         add(
           big(
             s.answer
-              ? local(s.prompt).replace("___", local(s.answer))
+              ? local(s.prompt).replace("___", () => local(s.answer))
               : t("Время вышло", "Time is up"),
           ),
           note(name(s.winner)),
@@ -64,13 +64,40 @@ export function mount(root, { ui, send, language, asset }) {
         add(big(local(s.prompt)));
         if (s.mode === "play") {
           add(el("p", s.count + " / " + (people.length - 1), "progress"));
-          if (me?.hand.length)
+          if (me?.hand.length) {
             add(
               ui.choices(
                 me.hand.map((v) => local(v)),
                 go,
               ),
             );
+            const label = t("Свой ответ", "Your own answer");
+            const input = el("input");
+            input.placeholder = t(
+              "Свой ответ · до 180 символов",
+              "Your own answer · up to 180 characters",
+            );
+            input.setAttribute("aria-label", label);
+            input.maxLength = 180;
+            input.autocomplete = "off";
+            const submit = ui.button(
+              t("Отправить", "Submit"),
+              () => go(input.value.trim()),
+              true,
+            );
+            input.oninput = () => {
+              submit.disabled = !input.value.trim();
+            };
+            input.onkeydown = (event) => {
+              if (event.key === "Enter" && !event.isComposing) {
+                event.preventDefault();
+                submit.click();
+              }
+            };
+            add(input, submit);
+          } else if (me && s.judge !== id) {
+            add(note(t("Ответ принят", "Answer submitted")));
+          }
         } else if (me && s.judge === id)
           add(
             ui.choices(
