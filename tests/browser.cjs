@@ -59,6 +59,20 @@ async function run(browser) {
     "Генератор команд",
     "Карты против всех",
     "Король вечеринки",
+    "Под прикрытием",
+    "Дилемма",
+    "Я никогда не…",
+    "Анонимка",
+    "Объясни за минуту",
+    "Реакция",
+    "Правда или действие",
+    "Бункер на четверых",
+    "Под прикрытием",
+    "Дилемма",
+    "Я никогда не…",
+    "Анонимка",
+    "Объясни за минуту",
+    "Правда или действие",
   ].entries()) {
     console.log(title);
     const tool = i >= 5 && i <= 7;
@@ -69,7 +83,7 @@ async function run(browser) {
       .filter({ hasText: title })
       .first()
       .click();
-    const adult = i >= 8;
+    const adult = i === 8 || i === 9 || i >= 18;
     if (adult || i === 2 || i === 4) {
       const packs = host
         .locator("select")
@@ -160,11 +174,80 @@ async function run(browser) {
       await click(host, "Перемешать");
       await play(tv).locator("li").nth(3).waitFor();
     }
+    if (title === "Под прикрытием") {
+      await click(host, "Показать секрет");
+      assert(await play(host).locator(".secret p").textContent());
+      assert.equal(await play(tv).locator(".secret").count(), 0);
+    }
+    if (title === "Дилемма") {
+      for (const p of players) {
+        await play(p).locator(".choices button").first().click();
+        await play(p)
+          .locator(".choices")
+          .nth(1)
+          .locator("button")
+          .first()
+          .click();
+      }
+      await play(tv).getByText(/ · 4$/).first().waitFor();
+    }
+    if (title === "Я никогда не…") {
+      for (const p of players) await click(p, "Было");
+      await play(tv).getByText("Было · 4").waitFor();
+    }
+    if (title === "Анонимка") {
+      for (const [j, p] of players.entries()) {
+        await play(p)
+          .locator("input")
+          .fill("Текст " + j);
+        await click(p, "Отправить");
+      }
+      await play(tv).getByText("Кто это написал?").waitFor();
+      for (const p of players)
+        await play(p).locator(".choices button").first().click();
+      await play(tv)
+        .getByText("Кто это написал?")
+        .waitFor({ state: "detached" });
+    }
+    if (title === "Объясни за минуту") {
+      const leader =
+        players[ids.indexOf(frames.get(tv).at(-1).game_state.leader)];
+      await click(leader, "Начать");
+      await click(leader, "Угадано");
+      await play(tv).getByText("Угадано · 1").waitFor();
+      await click(leader, "Пропустить");
+    }
+    if (title === "Реакция") {
+      for (const p of players) {
+        const pad = play(p).locator(".pad");
+        await pad.scrollIntoViewIfNeeded();
+        const box = await pad.boundingBox();
+        await p.mouse.move(box.x + 20, box.y + 20);
+        await p.mouse.down();
+        await play(p).getByText("Держу").waitFor();
+      }
+      await play(tv).locator(".go").waitFor({ timeout: 10000 });
+      for (const p of players) await p.mouse.up();
+      await play(tv).getByText(/ мс$/).first().waitFor();
+    }
+    if (title === "Правда или действие") {
+      const actor =
+        players[ids.indexOf(frames.get(tv).at(-1).game_state.actor)];
+      await click(actor, "Действие");
+      await click(actor, "Выполнено");
+      for (const p of players) if (p !== actor) await click(p, "Да");
+      await play(tv).getByText("Засчитано +1").waitFor();
+    }
+    if (title === "Бункер на четверых") {
+      for (const p of players)
+        await play(p).locator(".choices button").first().click();
+      await play(tv).getByText("Обсудите, кого оставить").waitFor();
+    }
     assert(
       !frames
         .get(tv)
         .some((f) =>
-          /"(hand|secret|previous|votes)"\s*:/.test(
+          /"(hand|secret|previous|votes|profile|word|ballots|guesses)"\s*:/.test(
             JSON.stringify(f.game_state || {}),
           ),
         ),
@@ -175,7 +258,7 @@ async function run(browser) {
   }
   assert.deepEqual(errors, []);
   assert.deepEqual((await get("/results")).results, []);
-  console.log("8 modules, 10 scenarios PASS");
+  console.log("16 modules, 24 scenarios PASS");
 }
 (async () => {
   const browser = await chromium.launch({

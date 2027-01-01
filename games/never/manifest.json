@@ -1,0 +1,15 @@
+{
+  "id": "never",
+  "name": "Я никогда не… / Never Have I Ever",
+  "description": "Отвечайте или пропускайте. Можно предложить фразу на следующий раунд. По умолчанию видны только итоги. Игра без очков. Answer or pass. Suggest a statement for the next round. Only totals are shown by default. No points.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 2,
+  "max_players": 32,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

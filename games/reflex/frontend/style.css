@@ -1,0 +1,107 @@
+.studio {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.studio header,
+.play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.studio header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(18px, 3vw, 26px);
+}
+.studio header img {
+  width: 72px;
+  border-radius: 14px;
+}
+.play {
+  flex-direction: column;
+  padding: 20px 0;
+  gap: 18px;
+}
+.play > * {
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+.play h2 {
+  font-size: clamp(24px, 4vw, 40px);
+  line-height: 1.16;
+  color: var(--text);
+}
+.play p {
+  font-size: clamp(18px, 2.4vw, 25px);
+  color: var(--muted);
+}
+.play button {
+  min-height: 48px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.play > button {
+  width: min(360px, 100%);
+  font-size: 20px;
+}
+.play input,
+.play textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+  border: 1px solid var(--line);
+}
+.studio .age {
+  color: var(--text);
+  background: var(--soft);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.pad {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  height: 120px;
+}
+.light {
+  width: 100%;
+  padding: 20px;
+  border-radius: 20px;
+  background: #57307c;
+  color: white !important;
+}
+.light.go {
+  background: #007942;
+}
+.light.fake {
+  background: #b01c38;
+}
+
+.status {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.play .choices {
+  width: 100%;
+  min-width: 0;
+}
+.play .choices button {
+  min-width: 0;
+  line-height: 1.25;
+}
+.play .card {
+  width: 100%;
+  text-align: left;
+}

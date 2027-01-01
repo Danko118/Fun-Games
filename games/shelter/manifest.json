@@ -1,0 +1,15 @@
+{
+  "id": "shelter",
+  "name": "Бункер на четверых / Shelter: Last Two",
+  "description": "В убежище два места. Раскрывайте по одной черте за этап, обсуждайте и голосуйте против кандидата. При равенстве решает жребий. У двух выживших по очку. Two seats remain. Reveal one trait per stage, debate and vote someone out. Ties are settled by lot. Both survivors score a point.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 4,
+  "max_players": 12,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

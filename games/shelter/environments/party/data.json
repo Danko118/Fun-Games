@@ -1,0 +1,328 @@
+{
+  "items": [
+    [
+      "Ледяная буря. В убежище ломается отопление.",
+      "Ice storm. The shelter heating is failing."
+    ],
+    [
+      "Море затопило город. Вода на исходе.",
+      "Flooded city. Drinking water is running out."
+    ],
+    [
+      "Три месяца без солнца. Урожай погиб.",
+      "Three sunless months. Crops failed."
+    ],
+    [
+      "Пыльная буря. Нет связи с соседями.",
+      "Dust storm. No contact with neighbors."
+    ],
+    [
+      "Землетрясение. Выход завален.",
+      "Earthquake. Exit blocked."
+    ],
+    [
+      "Солнечная вспышка. Электроника отключилась.",
+      "Solar flare. Electronics are down."
+    ]
+  ],
+  "jobs": [
+    [
+      "Повар",
+      "Chef"
+    ],
+    [
+      "Геолог",
+      "Geologist"
+    ],
+    [
+      "Слесарь",
+      "Mechanic"
+    ],
+    [
+      "Радист",
+      "Radio operator"
+    ],
+    [
+      "Психолог",
+      "Psychologist"
+    ],
+    [
+      "Садовник",
+      "Gardener"
+    ],
+    [
+      "Врач",
+      "Doctor"
+    ],
+    [
+      "Фотограф",
+      "Photographer"
+    ],
+    [
+      "Плотник",
+      "Carpenter"
+    ],
+    [
+      "Пилот",
+      "Pilot"
+    ],
+    [
+      "Учитель",
+      "Teacher"
+    ],
+    [
+      "Электрик",
+      "Electrician"
+    ]
+  ],
+  "ages": [
+    [
+      "22 г.",
+      "Age 22"
+    ],
+    [
+      "26 г.",
+      "Age 26"
+    ],
+    [
+      "30 г.",
+      "Age 30"
+    ],
+    [
+      "34 г.",
+      "Age 34"
+    ],
+    [
+      "38 г.",
+      "Age 38"
+    ],
+    [
+      "42 г.",
+      "Age 42"
+    ],
+    [
+      "46 г.",
+      "Age 46"
+    ],
+    [
+      "50 г.",
+      "Age 50"
+    ],
+    [
+      "54 г.",
+      "Age 54"
+    ],
+    [
+      "58 г.",
+      "Age 58"
+    ],
+    [
+      "62 г.",
+      "Age 62"
+    ],
+    [
+      "66 г.",
+      "Age 66"
+    ]
+  ],
+  "health": [
+    [
+      "Бессонница",
+      "Insomnia"
+    ],
+    [
+      "Отличная выносливость",
+      "High endurance"
+    ],
+    [
+      "Боится темноты",
+      "Afraid of the dark"
+    ],
+    [
+      "Аллергия на пыль",
+      "Dust allergy"
+    ],
+    [
+      "Хороший слух",
+      "Sharp hearing"
+    ],
+    [
+      "Нужны очки",
+      "Needs glasses"
+    ],
+    [
+      "Мигрени",
+      "Migraines"
+    ],
+    [
+      "Здоров",
+      "Healthy"
+    ],
+    [
+      "Лёгкий сон",
+      "Light sleeper"
+    ],
+    [
+      "Болит спина",
+      "Back pain"
+    ],
+    [
+      "Отличное зрение",
+      "Sharp vision"
+    ],
+    [
+      "Рука в гипсе",
+      "Arm in a cast"
+    ]
+  ],
+  "hobbies": [
+    [
+      "Вязание",
+      "Knitting"
+    ],
+    [
+      "Походы",
+      "Hiking"
+    ],
+    [
+      "Плавание",
+      "Swimming"
+    ],
+    [
+      "Роботы",
+      "Robotics"
+    ],
+    [
+      "Оригами",
+      "Origami"
+    ],
+    [
+      "Кулинария",
+      "Cooking"
+    ],
+    [
+      "Бег",
+      "Running"
+    ],
+    [
+      "Шахматы",
+      "Chess"
+    ],
+    [
+      "Рыбалка",
+      "Fishing"
+    ],
+    [
+      "Картография",
+      "Mapping"
+    ],
+    [
+      "Хор",
+      "Choir"
+    ],
+    [
+      "Йога",
+      "Yoga"
+    ]
+  ],
+  "gear": [
+    [
+      "Фонарь",
+      "Flashlight"
+    ],
+    [
+      "Семена",
+      "Seeds"
+    ],
+    [
+      "Рация",
+      "Radio"
+    ],
+    [
+      "Фильтр",
+      "Filter"
+    ],
+    [
+      "Одеяло",
+      "Blanket"
+    ],
+    [
+      "Провод",
+      "Cable"
+    ],
+    [
+      "Инструменты",
+      "Tools"
+    ],
+    [
+      "Карта",
+      "Map"
+    ],
+    [
+      "Термос",
+      "Flask"
+    ],
+    [
+      "Консервы",
+      "Canned food"
+    ],
+    [
+      "Компас",
+      "Compass"
+    ],
+    [
+      "Батарейки",
+      "Batteries"
+    ]
+  ],
+  "secrets": [
+    [
+      "Знает второй выход",
+      "Knows a second exit"
+    ],
+    [
+      "Не умеет читать карту",
+      "Cannot read maps"
+    ],
+    [
+      "Спрятал еду",
+      "Hid food"
+    ],
+    [
+      "Тайно строил убежище",
+      "Helped build the shelter"
+    ],
+    [
+      "Был капитаном",
+      "Former captain"
+    ],
+    [
+      "Пишет дневник",
+      "Keeps a diary"
+    ],
+    [
+      "Знает азбуку Морзе",
+      "Knows Morse code"
+    ],
+    [
+      "Потерял ключ",
+      "Lost the key"
+    ],
+    [
+      "Ремонтирует часы",
+      "Repairs watches"
+    ],
+    [
+      "Говорит во сне",
+      "Talks in sleep"
+    ],
+    [
+      "Помнит координаты склада",
+      "Knows depot coordinates"
+    ],
+    [
+      "Умеет мирить людей",
+      "Skilled mediator"
+    ]
+  ]
+}

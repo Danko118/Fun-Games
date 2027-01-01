@@ -1,0 +1,15 @@
+{
+  "id": "dare",
+  "name": "Правда или действие / Truth or Dare",
+  "description": "Выберите правду или действие. Пропустить можно без объяснений. Если большинство остальных подтверждает выполнение, вы получаете очко. Каждый ходит раз за круг. Pick truth or dare. Pass at any time without explanation. Earn a point if a majority of the others confirm completion. Everyone plays once per cycle.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 2,
+  "max_players": 16,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

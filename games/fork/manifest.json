@@ -1,0 +1,15 @@
+{
+  "id": "fork",
+  "name": "Дилемма / Tough Choice",
+  "description": "Сделайте выбор и угадайте выбор большинства. Верный прогноз приносит очко. Можно предсказать и ничью. Choose an option and predict the majority. A correct prediction earns one point. You can also predict a tie.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 3,
+  "max_players": 32,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

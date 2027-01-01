@@ -1,0 +1,15 @@
+{
+  "id": "whosaid",
+  "name": "Анонимка / Who Said It?",
+  "description": "Напишите ответ. Затем угадайте по очереди авторов всех ответов. Очко за каждое попадание. Авторы раскрываются после голосования. Write a reply and guess each author in turn. Score one per correct guess. Authors are revealed after voting.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 3,
+  "max_players": 16,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

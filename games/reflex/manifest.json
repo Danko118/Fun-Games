@@ -1,0 +1,13 @@
+{
+  "id": "reflex",
+  "name": "Реакция / Quick Release",
+  "description": "Удерживайте кнопку до зелёного сигнала. Ложный старт не засчитывается. Самый быстрый получает очко. На время влияет сеть. Hold the pad until green. Early releases are disqualified. First valid release scores. Network delay affects results.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 2,
+  "max_players": 16,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}

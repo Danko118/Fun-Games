@@ -1,8 +1,8 @@
-# Fun Games · Party Pack 01
+# Fun Games · Party Packs 01 + 02
 
 **English** · [Русский](README.ru.md)
 
-Five party games and three utilities for [Fun](https://github.com/Danko118/Fun) 1.0.0. Pack version 0.2.0 by Danko118, developed with AI assistance.
+Thirteen party games and three utilities for [Fun](https://github.com/Danko118/Fun) 1.0.0. Pack version 0.3.0 by Danko118, developed with AI assistance.
 
 ## Install
 
@@ -11,6 +11,25 @@ Five party games and three utilities for [Fun](https://github.com/Danko118/Fun) 
 3. Run `start.bat validate` or `sh start.sh validate` from the Fun root and start Fun normally. No client rebuild required.
 
 Only install trusted modules. They run code on the server and in the browser.
+
+## Party Pack 02
+
+For four players, try Tough Choice first, then Who Said It? and two teams of two in One Minute. In Shelter there are only two seats for the whole group.
+
+| | Rules | Players |
+| --- | --- | --- |
+| <img width="112" src="games/decoy/assets/cover.svg" alt=""> | [Odd Word](games/decoy/rules.md) | 3–12 |
+| <img width="112" src="games/fork/assets/cover.svg" alt=""> | [Tough Choice](games/fork/rules.md) | 3–32 |
+| <img width="112" src="games/never/assets/cover.svg" alt=""> | [Never Have I Ever](games/never/rules.md) | 2–32 |
+| <img width="112" src="games/whosaid/assets/cover.svg" alt=""> | [Who Said It?](games/whosaid/rules.md) | 3–16 |
+| <img width="112" src="games/describe/assets/cover.svg" alt=""> | [One Minute](games/describe/rules.md) | 4–20 |
+| <img width="112" src="games/reflex/assets/cover.svg" alt=""> | [Quick Release](games/reflex/rules.md) | 2–16 |
+| <img width="112" src="games/dare/assets/cover.svg" alt=""> | [Truth or Dare](games/dare/rules.md) | 2–16 |
+| <img width="112" src="games/shelter/assets/cover.svg" alt=""> | [Shelter: Last Two](games/shelter/rules.md) | 4–12 |
+
+The standard pack is the default. All games in this release except Quick Release and Shelter include an optional 18+ After Dark pack. Check the Show names setting before playing Never Have I Ever. Players can pass. Who Said It? reveals authors after voting.
+
+## Party Pack 01
 
 | | Rules | Players |
 | --- | --- | --- |
@@ -23,7 +42,7 @@ Only install trusted modules. They run code on the server and in the browser.
 | <img width="112" src="games/wheel/assets/cover.svg" alt=""> | [Lucky Wheel](games/wheel/rules.md) | 1–32 |
 | <img width="112" src="games/teams/assets/cover.svg" alt=""> | [Team Shuffle](games/teams/rules.md) | 2–64 |
 
-The game screen follows the Fun language. Catalog labels and rules are bilingual. Four modules ship editable environments in environments/party/data.json. Rows contain Russian and English text, plus a second pair for the award in crown.
+The game screen follows the Fun language. Catalog labels and rules are bilingual. Eleven modules ship editable environments in environments/party/data.json. Rows contain Russian and English text, plus a second pair for the award in crown.
 
 Disconnects keep the seat and timers running. Only submitted moves survive reload. A permanent departure or kick ends the game with the points already earned. Tools leave session scores unchanged.
 
@@ -47,4 +66,4 @@ The browser harness adapts the Fun 1.0.0 scenario tests. It uses a temporary lib
 
 [Punchline](games/punchline/rules.md) and [Party Royalty](games/crown/rules.md) default to Party. Select **18+ После полуночи / After Dark** before starting for explicit humor and strong language. Everyone including TV viewers can see public prompts. The badge does not check age.
 
-For a family installation omit the two `environments/after_dark` folders. When upgrading, back up any custom content, install both updated games and move the obsolete `punchline_18` and `crown_18` folders outside `games/`. Restart Fun.
+For a family installation omit all `environments/after_dark` folders. When upgrading, back up any custom content, install both updated games and move the obsolete `punchline_18` and `crown_18` folders outside `games/`. Restart Fun.
