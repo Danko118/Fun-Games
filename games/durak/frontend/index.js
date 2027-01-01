@@ -8,11 +8,7 @@ export function mount(root, { ui, send, asset, language }) {
     cover = el("img");
   cover.src = asset("cover.svg");
   cover.alt = "";
-  header.append(
-    cover,
-    el("strong", t("Дурак · Подкидной", "Throw-in Durak")),
-    timer.node,
-  );
+  header.append(cover, el("strong", t("Дурак", "Durak")), timer.node);
   box.append(header, area);
   root.replaceChildren(box);
   let previous;
@@ -27,6 +23,12 @@ export function mount(root, { ui, send, asset, language }) {
     }) {
       if (!s) return;
       timer.set(match.deadline);
+      header.querySelector("strong").textContent =
+        (s.transfer
+          ? t("Дурак · Переводной", "Transfer Durak")
+          : t("Дурак · Подкидной", "Throw-in Durak")) +
+        " · " +
+        s.size;
       const me = personal?.phase === s.phase_id ? personal : null;
       const mine = online && me && s.turn === id;
       const key = JSON.stringify([
@@ -99,9 +101,10 @@ export function mount(root, { ui, send, asset, language }) {
         trump.classList.add("trump");
         layout.append(trump);
       }
-      for (const pair of s.table) {
+      for (const [index, pair] of s.table.entries()) {
         const pile = ui.hand(pair);
         pile.classList.add("pile");
+        if (s.target === index) pile.classList.add("target");
         layout.append(pile);
       }
       felt.append(info(name(s.attacker) + " → " + name(s.defender)), layout);
@@ -126,8 +129,23 @@ export function mount(root, { ui, send, asset, language }) {
         });
         controls.append(row);
       }
-      if (mine && s.mode === "defend")
+      if (mine && s.mode === "defend") {
+        if (me.transfers.length) {
+          const actions = el("div", "", "actions transfers");
+          for (const card of me.transfers) {
+            const [suit, rank] = card.split("-");
+            const label =
+              t("Перевести ", "Transfer ") +
+              rank.toUpperCase() +
+              suits[suit] +
+              " → " +
+              name(me.recipient);
+            actions.append(ui.button(label, () => go("transfer", { card })));
+          }
+          controls.append(actions);
+        }
         controls.append(ui.button(t("Беру", "Take"), () => go("take")));
+      }
       if (mine && s.mode === "throw")
         controls.append(ui.button(t("Пас", "Pass"), () => go("pass")));
       for (const p of players)

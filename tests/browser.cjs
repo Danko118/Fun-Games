@@ -74,7 +74,8 @@ async function run(browser) {
     "Объясни за минуту",
     "Правда или действие",
     "Покер · Техасский холдем",
-    "Дурак · Подкидной",
+    "Дурак",
+    "Дурак",
   ].entries()) {
     if (process.env.CARDS_ONLY && i < 24) continue;
     console.log(title);
@@ -99,6 +100,17 @@ async function run(browser) {
           await packs.locator("option:checked").innerText(),
           /^18\+/,
         );
+      }
+    }
+    if (i >= 25) {
+      const mode = host.getByLabel("Вариант / Variant");
+      const deck = host.getByLabel("Колода / Deck");
+      await mode.waitFor();
+      assert.equal(await mode.inputValue(), "Подкидной / Throw-in");
+      assert.equal(await deck.inputValue(), "36");
+      if (i === 26) {
+        await mode.selectOption("Переводной / Transfer");
+        await deck.selectOption("52");
       }
     }
     await click(host, tool ? "Запустить инструмент" : "Начать игру");
@@ -246,7 +258,7 @@ async function run(browser) {
         await play(p).locator(".choices button").first().click();
       await play(tv).getByText("Обсудите, кого оставить").waitFor();
     }
-    if (i === 24 || i === 25) {
+    if (i >= 24) {
       const size = i === 24 ? 2 : 6;
       const pocket = (p) => play(p).locator(".pocket img");
       const snapshot = () => frames.get(tv).at(-1).game_state;
@@ -330,8 +342,30 @@ async function run(browser) {
         assert.equal(Object.keys(snapshot().show).length, 3);
         assert(!snapshot().show[ids[players.indexOf(folded)]]);
       } else {
-        await play(actor()).locator(".pocket button:enabled").first().click();
+        assert.equal(snapshot().deck, i === 26 ? 28 : 12);
+        assert.equal(snapshot().transfer, i === 26);
+        const held = (pid) =>
+          hands.slice(ids.indexOf(pid) * size, (ids.indexOf(pid) + 1) * size);
+        const defense = held(snapshot().defender);
+        const match = held(snapshot().attacker).findIndex((card) =>
+          defense.some((v) => v.split("-")[1] === card.split("-")[1]),
+        );
+        await play(actor())
+          .locator(".pocket button:enabled")
+          .nth(Math.max(0, match))
+          .click();
         await play(tv).locator(".pile img").waitFor();
+        if (i === 26) {
+          const defender = actor();
+          await play(defender).getByText("Беру", { exact: true }).waitFor();
+          const buttons = play(defender).locator(".transfers button");
+          assert.equal((await buttons.count()) > 0, match >= 0);
+          if (match >= 0) {
+            await buttons.first().click();
+            await play(tv).locator(".pile").nth(1).waitFor();
+            assert.notEqual(actor(), defender);
+          }
+        }
         await click(actor(), "Беру");
         await play(tv)
           .getByText(/ берёт$/)
@@ -344,7 +378,7 @@ async function run(browser) {
             .filter({ hasText: names[players.indexOf(current)] })
             .waitFor({ state: "detached" });
         }
-        await play(tv).locator(".pile").waitFor({ state: "detached" });
+        await play(tv).locator(".pile").first().waitFor({ state: "detached" });
         assert.equal(snapshot().number, 2);
       }
     }
@@ -366,7 +400,7 @@ async function run(browser) {
   console.log(
     process.env.CARDS_ONLY
       ? "Card tables PASS"
-      : "18 modules, 26 scenarios PASS",
+      : "18 modules, 27 scenarios PASS",
   );
 }
 (async () => {

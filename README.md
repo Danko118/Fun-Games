@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-Fifteen party games and three utilities for [Fun](https://github.com/Danko118/Fun) 1.0.0. Pack version 0.4.0 by Danko118, developed with AI assistance.
+Fifteen party games and three utilities for [Fun](https://github.com/Danko118/Fun) 1.0.0. Pack version 0.4.1 by Danko118, developed with AI assistance.
 
 ## Install
 
@@ -17,7 +17,7 @@ Only install trusted modules. They run code on the server and in the browser.
 | | Rules | Players |
 | --- | --- | --- |
 | <img width="112" src="games/poker/assets/cover.svg" alt=""> | [Texas Hold’em](games/poker/rules.md) | 2–6 |
-| <img width="112" src="games/durak/assets/cover.svg" alt=""> | [Throw-in Durak](games/durak/rules.md) | 2–6 |
+| <img width="112" src="games/durak/assets/cover.svg" alt=""> | [Durak · Throw-in or transfer · 36/52 cards](games/durak/rules.md) | 2–6 |
 
 Both games use Fun 1.0.0's shared deck. TV shows the table. Hands stay private until showdown. Hold’em uses play chips. For four players try six hands with 200 starting chips each. Durak highlights playable cards. Reloading restores your hand while the clock keeps running.
 

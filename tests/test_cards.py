@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from app.games import GameRegistry
 from app.models import StartGameRequest
 from games.poker.game import best, split_pots
-from games.durak.game import beats
+from games.durak.game import beats, THROW_IN, TRANSFER
 
 
 class CardTests(unittest.TestCase):
@@ -100,6 +100,67 @@ class CardTests(unittest.TestCase):
                         self.move("call")
                 self.assertTrue(g.done)
 
+    def test_durak_settings(self):
+        for size in ("36", "52"):
+            for variant in (THROW_IN, TRANSFER):
+                g = self.start("durak", 6, variant=variant, deck_size=size)
+                cards = sum(g.hands.values(), []) + g.deck
+                self.assertEqual(len(set(cards)), int(size))
+                self.assertEqual(len(g.deck), int(size) - 36)
+                self.assertEqual("clubs-2" in cards, size == "52")
+                self.assertEqual(g.public_state(self.c)["transfer"], variant == TRANSFER)
+                self.assertTrue(beats("clubs-3", "clubs-2", "diamonds"))
+        g = self.start("durak")
+        self.assertEqual(g.size, 36)
+        self.assertFalse(g.transfer)
+        g.hands[g.attacker] = ["clubs-6"]
+        g.hands[g.defender] = ["hearts-6"]
+        self.move("play", card="clubs-6")
+        self.assertRaises(ValueError, self.move, "transfer", card="hearts-6")
+
+    def test_chain_transfer_and_cover(self):
+        g = self.start("durak", variant=TRANSFER, deck_size="52")
+        a, b, d, e = g.cycle(g.attacker)
+        g.trump = "spades"
+        g.hands = {a:["clubs-2","hearts-k"], b:["spades-2","hearts-5"],
+                   d:["diamonds-2","diamonds-4"], e:["clubs-3","spades-3","diamonds-3","hearts-2"]}
+        self.move("play", card="clubs-2")
+        self.assertIn("spades-2", g.legal(b))
+        self.assertEqual(g.transfer_options(b), (d, ["spades-2"]))
+        self.assertNotIn("transfers", g.public_state(self.c))
+        self.assertRaises(ValueError, self.move, "transfer", card="hearts-5")
+        self.move("transfer", card="spades-2")
+        self.assertEqual(g.limit, 2)
+        self.move("transfer", card="diamonds-2")
+        self.assertEqual((g.attacker, g.actor, g.limit), (d, e, 4))
+        g.hands[a] += ["hearts-4","hearts-8","hearts-9"]
+        self.move("play", card="clubs-3")
+        self.assertRaises(ValueError, self.move, "transfer", card="hearts-2")
+        self.assertEqual(g.public_state(self.c)["target"], 1)
+        self.move("play", card="spades-3")
+        self.move("play", card="diamonds-3")
+        self.assertEqual(g.mode, "throw")
+        self.assertTrue(all(len(pair) == 2 for pair in g.table))
+        while g.mode == "throw":
+            self.move("pass")
+        g.on_timeout(self.c)
+        self.assertEqual(g.attacker, e)
+
+    def test_transfer_capacity_and_take(self):
+        g = self.start("durak", 2, variant=TRANSFER)
+        a,b = g.actor,g.defender
+        g.hands = {a:["clubs-8","clubs-q"], b:["hearts-8","spades-k"]}
+        self.move("play", card="clubs-8")
+        self.assertRaises(ValueError,self.move,"transfer",card="hearts-8")
+        g.hands[a].append("clubs-9")
+        self.move("transfer",card="hearts-8")
+        self.assertEqual(g.actor,a)
+        self.move("take")
+        self.assertEqual(g.mode,"taken")
+        g.on_timeout(self.c)
+        self.assertTrue({"clubs-8","hearts-8"} <= set(g.hands[a]))
+        self.assertEqual(g.actor,b)
+
     def test_trumps(self):
         self.assertTrue(beats("clubs-6", "hearts-a", "clubs"))
         self.assertTrue(beats("hearts-a", "hearts-k", "clubs"))
@@ -138,10 +199,11 @@ class CardTests(unittest.TestCase):
         self.assertEqual(g.get_results(self.c)["winners"], [])
 
     def test_durak_simulations(self):
-        for size in range(2,7):
-            g = self.start("durak", size, first_five=True)
-            self.assertEqual(g.limit,5)
-            previous = 36
+        from itertools import product
+        for size, variant, deck in product(range(2, 7), (THROW_IN, TRANSFER), ("36", "52")):
+            g = self.start("durak", size, first_five=True, variant=variant, deck_size=deck)
+            self.assertEqual(g.limit, 5)
+            previous = int(deck)
             for _ in range(4000):
                 if g.done:
                     break
@@ -150,7 +212,10 @@ class CardTests(unittest.TestCase):
                 self.assertEqual(len(cards), len(set(cards)))
                 self.assertLessEqual(len(g.table), g.limit)
                 previous = len(cards)
-                if g.actor is not None and g.legal(g.actor):
+                _, transfers = g.transfer_options(g.actor)
+                if transfers:
+                    self.move("transfer", card=transfers[0])
+                elif g.actor is not None and g.legal(g.actor):
                     self.move("play", card=g.legal(g.actor)[0])
                 else:
                     g.on_timeout(self.c)

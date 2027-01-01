@@ -171,3 +171,14 @@ header img {
     margin: 5px auto;
   }
 }
+
+.layout .target img {
+  border-radius: 6px;
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.transfers button {
+  background: var(--soft);
+  border-color: var(--accent);
+  overflow-wrap: anywhere;
+}
