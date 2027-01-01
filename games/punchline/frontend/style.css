@@ -68,3 +68,13 @@
   flex-wrap: wrap;
   justify-content: center;
 }
+
+.studio .age {
+  color: var(--text);
+  background: var(--soft);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 18px;
+  font-weight: 700;
+}

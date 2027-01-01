@@ -28,6 +28,11 @@ export function mount(root, { ui, send, language, asset }) {
       online,
     }) {
       if (!s) return;
+      if (match.environment_id === "after_dark" && !header.querySelector(".age")) {
+        const badge = el("span", "18+", "age");
+        badge.title = t("После полуночи", "After Dark");
+        header.prepend(badge);
+      }
       const me = online && personal?.phase === s.phase_id ? personal : null;
       const name = (p) => people.find((q) => q.id === p)?.display_name || "—";
       const go = (value) => send({ value }, { phaseId: s.phase_id });

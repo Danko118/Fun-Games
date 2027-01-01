@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-Five party games and three utilities for [Fun](https://github.com/Danko118/Fun) 1.0.0. Pack version 0.1.0 by Danko118, developed with AI assistance.
+Five party games and three utilities for [Fun](https://github.com/Danko118/Fun) 1.0.0. Pack version 0.2.0 by Danko118, developed with AI assistance.
 
 ## Install
 
@@ -43,6 +43,8 @@ The browser harness adapts the Fun 1.0.0 scenario tests. It uses a temporary lib
 
 [PolyForm Noncommercial 1.0.0](LICENSE)
 
-## Optional 18+ editions
+## Optional 18+ packs
 
-[18+ Punchline](games/punchline_18/rules.md) and [18+ Party Royalty](games/crown_18/rules.md) contain explicit sexual humor and strong language. Skip the two folders ending in `_18` for the original pack. The label does not enforce age restrictions. Public prompts appear on TV.
+[Punchline](games/punchline/rules.md) and [Party Royalty](games/crown/rules.md) default to Party. Select **18+ После полуночи / After Dark** before starting for explicit humor and strong language. Everyone including TV viewers can see public prompts. The badge does not check age.
+
+For a family installation omit the two `environments/after_dark` folders. When upgrading, back up any custom content, install both updated games and move the obsolete `punchline_18` and `crown_18` folders outside `games/`. Restart Fun.

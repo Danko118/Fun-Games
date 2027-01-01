@@ -57,8 +57,8 @@ async function run(browser) {
     "Кубики",
     "Колесо фортуны",
     "Генератор команд",
-    "18+ Карты против всех",
-    "18+ Король вечеринки",
+    "Карты против всех",
+    "Король вечеринки",
   ].entries()) {
     console.log(title);
     const tool = i >= 5 && i <= 7;
@@ -66,15 +66,33 @@ async function run(browser) {
     await click(host, tool ? "Все инструменты" : "Все игры");
     await host
       .locator(".libraryCard")
-      .filter({ hasText: title }).filter(title.startsWith("18+") ? {} : { hasNotText: "18+" })
+      .filter({ hasText: title })
       .first()
       .click();
+    const adult = i >= 8;
+    if (adult || i === 2 || i === 4) {
+      const packs = host
+        .locator("select")
+        .filter({ has: host.locator('option[value="after_dark"]') });
+      await packs.waitFor();
+      assert.equal(await packs.inputValue(), "party");
+      if (adult) {
+        await packs.selectOption("after_dark");
+        assert.match(
+          await packs.locator("option:checked").innerText(),
+          /^18\+/,
+        );
+      }
+    }
     await click(host, tool ? "Запустить инструмент" : "Начать игру");
     await Promise.all(
       all.map((p) =>
-        p.locator(".studio strong").filter({ hasText: title }).filter(title.startsWith("18+") ? {} : { hasNotText: "18+" }).waitFor(),
+        p.locator(".studio strong").filter({ hasText: title }).waitFor(),
       ),
     );
+    for (const screen of all) {
+      assert.equal(await screen.locator(".studio .age").count(), Number(adult));
+    }
     const play = (p) => p.locator(".studio .play");
     if (i === 0) {
       const holder = players.find((p) =>
@@ -157,7 +175,7 @@ async function run(browser) {
   }
   assert.deepEqual(errors, []);
   assert.deepEqual((await get("/results")).results, []);
-  console.log("10 modules PASS");
+  console.log("8 modules, 10 scenarios PASS");
 }
 (async () => {
   const browser = await chromium.launch({

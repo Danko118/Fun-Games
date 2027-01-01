@@ -13,9 +13,9 @@ class Pack(unittest.TestCase):
         cls.registry = GameRegistry(Path(__file__).resolve().parents[1] / "games")
         cls.registry.load_all()
 
-    def start(self, key, size=4, **settings):
+    def start(self, key, size=4, environment_id=None, **settings):
         plugin = self.registry.plugins[key]
-        _, options, env = plugin.configure(StartGameRequest(settings=settings))
+        _, options, env = plugin.configure(StartGameRequest(settings=settings, environment_id=environment_id))
         self.ids = list("abcdefghijklmnopqrstuvwxyz")[:size]
         self.ctx = SimpleNamespace(
             players={p: SimpleNamespace(display_name=p) for p in self.ids},
@@ -38,13 +38,13 @@ class Pack(unittest.TestCase):
         self.assertEqual(set(value.points), set(self.ctx.players))
         return value
 
-    def test_adult_editions(self):
+    def test_optional_environments(self):
         for key in ("crown", "punchline"):
-            adult = self.registry.plugins[key + "_18"]
             regular = self.registry.plugins[key]
-            self.assertTrue(adult.manifest["name"].startswith("18+ "))
-            self.assertNotIn("18+", regular.manifest["name"])
-            self.start(key + "_18", rounds=1)
+            self.assertNotIn(key + "_18", self.registry.plugins)
+            self.assertEqual(regular.configure(StartGameRequest())[0], "party")
+            self.assertTrue(regular.environments["after_dark"][0].name.startswith("18+ "))
+            self.start(key, environment_id="after_dark", rounds=1)
             data = self.ctx.environment
             for field, rows in data.model_dump().items():
                 original = getattr(regular.environments["party"][1], field)
@@ -65,7 +65,7 @@ class Pack(unittest.TestCase):
             self.assertEqual(self.result().winners, ["b"])
 
     def test_inventory(self):
-        self.assertEqual(len(self.registry.plugins), 10)
+        self.assertEqual(len(self.registry.plugins), 8)
         for key, plugin in self.registry.plugins.items():
             self.assertIn("assets/cover.svg", plugin.files)
             self.assertTrue(plugin.rules)
