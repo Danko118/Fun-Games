@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="30" role="img" aria-label="Разработано совместно с ИИ">
+<rect x=".5" y=".5" width="249" height="29" rx="14.5" fill="#241942" stroke="#8054bc"/>
+<path fill="#d5abff" d="M18 5 Q20 13 27 15 Q20 17 18 25 Q16 17 9 15 Q16 13 18 5 M26 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+<text x="137" y="20" text-anchor="middle" fill="#f3eaff" font-family="Arial,sans-serif" font-size="14" font-weight="bold">Разработано совместно с ИИ</text>
+</svg>

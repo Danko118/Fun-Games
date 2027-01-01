@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180" viewBox="0 0 360 180" role="img" aria-label="Fun">
+<defs>
+<linearGradient id="spark" x2=".6" y2="1"><stop stop-color="#f6bcff"/><stop offset="1" stop-color="#9550f4"/></linearGradient>
+<path id="letters" d="M56 126V50H111 M58 88H96 M142 77V106Q142 130 163 130Q189 130 189 103V77 M189 102V127 M225 128V77 M225 100Q225 74 251 74Q273 74 273 96V128" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="s" d="M0 -21 Q4 -4 19 0 Q4 4 0 21 Q-4 4 -19 0 Q-4 -4 0 -21" fill="url(#spark)"/>
+</defs>
+<g transform="rotate(-7 175 90)">
+<use href="#letters" stroke="#38205e" stroke-width="36" y="9"/>
+<use href="#letters" stroke="#8144df" stroke-width="32" y="6"/>
+<use href="#letters" stroke="#cf94ff" stroke-width="30" y="3"/>
+<use href="#letters" stroke="#fff" stroke-width="27"/>
+<use href="#s" transform="translate(296 42) rotate(17) scale(1.2)"/>
+<use href="#s" transform="translate(318 68) scale(.57)"/>
+<use href="#s" transform="translate(268 49) scale(.43)"/>
+</g></svg>
