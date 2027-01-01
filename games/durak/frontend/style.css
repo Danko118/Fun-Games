@@ -1,0 +1,173 @@
+.studio {
+  max-width: 880px;
+  margin: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+header,
+.status,
+.actions,
+.seat,
+.layout,
+.reveal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  font-size: clamp(18px, 3vw, 26px);
+}
+header img {
+  width: 62px;
+  border-radius: 12px;
+}
+.status {
+  justify-content: space-between;
+  font-size: 16px;
+  margin: 12px 0;
+  color: var(--muted);
+}
+.felt {
+  background: radial-gradient(ellipse at top, #176858, #0a3936);
+  color: #fff;
+  border: 2px solid #499383;
+  border-radius: 22px;
+  padding: 14px 6px;
+  box-shadow: inset 0 0 0 4px #0f433d;
+}
+.felt > strong {
+  font-size: 23px;
+  color: #ffe8a0;
+}
+.play .hand {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px auto;
+}
+.play .hand img,
+.slot {
+  width: clamp(38px, 12vw, 90px);
+  aspect-ratio: 5/7;
+  object-fit: contain;
+}
+.slot {
+  box-sizing: border-box;
+  border: 1px dashed #ffffff6b;
+  border-radius: 8px;
+  background: #ffffff0b;
+}
+.play .pocket img {
+  width: clamp(56px, 16vw, 96px);
+}
+.play .pocket button:enabled {
+  box-shadow: 0 0 0 2px var(--green);
+  border-radius: 8px;
+}
+.play .pocket button:disabled {
+  opacity: 0.42;
+}
+.play .turn {
+  display: block;
+  font-size: clamp(18px, 3vw, 24px);
+  margin: 14px auto;
+  color: var(--accent);
+}
+.controls {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.actions button,
+.controls > button {
+  padding: 10px 15px;
+}
+.actions input {
+  width: 84px;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.seats {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+.seat {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 10px;
+  justify-content: space-between;
+}
+.seat.active {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.seat small {
+  color: var(--muted);
+}
+.seat span {
+  color: var(--gold);
+  font-weight: bold;
+}
+.layout .pile,
+.layout .trump {
+  margin: 12px 4px;
+}
+.layout .pile img + img {
+  transform: rotate(12deg) translateY(6px);
+  margin-left: clamp(-60px, -8vw, -26px);
+}
+.layout .pile {
+  flex-wrap: nowrap;
+}
+.layout .trump {
+  border-right: 2px solid #ffffff44;
+  padding-right: 15px;
+}
+.layout .trump img {
+  transform: rotate(-9deg);
+}
+@media (max-width: 400px) {
+  .actions {
+    gap: 5px;
+  }
+  .actions button {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .status {
+    gap: 4px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .studio header {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .studio header img {
+    width: 42px;
+  }
+  .studio header strong {
+    font-size: 17px;
+  }
+  .studio .timer {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .play .pocket {
+    margin: 5px auto;
+  }
+}

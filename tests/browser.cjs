@@ -73,7 +73,10 @@ async function run(browser) {
     "Анонимка",
     "Объясни за минуту",
     "Правда или действие",
+    "Покер · Техасский холдем",
+    "Дурак · Подкидной",
   ].entries()) {
+    if (process.env.CARDS_ONLY && i < 24) continue;
     console.log(title);
     const tool = i >= 5 && i <= 7;
     await host.locator(".kindSwitch button").nth(+tool).click();
@@ -83,7 +86,7 @@ async function run(browser) {
       .filter({ hasText: title })
       .first()
       .click();
-    const adult = i === 8 || i === 9 || i >= 18;
+    const adult = i === 8 || i === 9 || (i >= 18 && i < 24);
     if (adult || i === 2 || i === 4) {
       const packs = host
         .locator("select")
@@ -243,6 +246,108 @@ async function run(browser) {
         await play(p).locator(".choices button").first().click();
       await play(tv).getByText("Обсудите, кого оставить").waitFor();
     }
+    if (i === 24 || i === 25) {
+      const size = i === 24 ? 2 : 6;
+      const pocket = (p) => play(p).locator(".pocket img");
+      const snapshot = () => frames.get(tv).at(-1).game_state;
+      const actor = () => players[ids.indexOf(snapshot().turn)];
+      const hands = [];
+      for (const player of players) {
+        await pocket(player)
+          .nth(size - 1)
+          .waitFor();
+        const cards = await pocket(player).evaluateAll((imgs) =>
+          imgs.map((img) => img.alt),
+        );
+        assert.equal(cards.length, size);
+        hands.push(...cards);
+      }
+      assert.equal(new Set(hands).size, 4 * size);
+      for (const card of hands)
+        assert(!JSON.stringify(snapshot()).includes('"' + card + '"'));
+      if (process.env.SHOTS) {
+        const mobile = actor() === host ? guests[0] : actor();
+        await mobile.setViewportSize({ width: 320, height: 740 });
+        await play(mobile).locator(".pocket img").first().waitFor();
+        await mobile
+          .locator(".studio")
+          .screenshot({ path: process.env.SHOTS + "/cards" + i + ".png" });
+        assert(
+          await mobile.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+        await mobile.setViewportSize({ width: 390, height: 844 });
+      }
+      const guest = guests[0];
+      await guest.reload();
+      await pocket(guest)
+        .nth(size - 1)
+        .waitFor();
+      assert.deepEqual(
+        await pocket(guest).evaluateAll((imgs) => imgs.map((img) => img.alt)),
+        hands.slice(size, size * 2),
+      );
+      if (i === 24) {
+        const folded = actor();
+        await click(folded, "Пас");
+        await play(tv).locator(".info").filter({ hasText: "Пас" }).waitFor();
+        for (let j = 0; j < 3; j++) {
+          const current = players.find((p) => p === actor());
+          await play(current)
+            .locator(".actions button")
+            .filter({ hasText: /Колл|Чек/ })
+            .click();
+          await play(current)
+            .locator(".actions")
+            .first()
+            .waitFor({ state: "detached" });
+          await play(tv)
+            .locator(".seat.active")
+            .filter({ hasNotText: names[players.indexOf(current)] })
+            .waitFor();
+        }
+        await play(tv).locator(".felt img").nth(2).waitFor();
+        assert.equal(snapshot().street, 1);
+        for (let j = 0; j < 3; j++) {
+          const current = actor();
+          await play(current)
+            .locator(".actions button")
+            .filter({ hasText: /Олл-ин|Колл/ })
+            .first()
+            .click();
+          await play(current)
+            .locator(".actions")
+            .first()
+            .waitFor({ state: "detached" });
+          if (j < 2)
+            await play(tv)
+              .locator(".seat.active")
+              .filter({ hasNotText: names[players.indexOf(current)] })
+              .waitFor();
+        }
+        await play(tv).locator(".reveal img").nth(5).waitFor();
+        assert.equal(Object.keys(snapshot().show).length, 3);
+        assert(!snapshot().show[ids[players.indexOf(folded)]]);
+      } else {
+        await play(actor()).locator(".pocket button:enabled").first().click();
+        await play(tv).locator(".pile img").waitFor();
+        await click(actor(), "Беру");
+        await play(tv)
+          .getByText(/ берёт$/)
+          .waitFor();
+        for (let j = 0; j < 3; j++) {
+          const current = actor();
+          await click(current, "Пас");
+          await play(tv)
+            .locator(".seat.active")
+            .filter({ hasText: names[players.indexOf(current)] })
+            .waitFor({ state: "detached" });
+        }
+        await play(tv).locator(".pile").waitFor({ state: "detached" });
+        assert.equal(snapshot().number, 2);
+      }
+    }
     assert(
       !frames
         .get(tv)
@@ -258,7 +363,11 @@ async function run(browser) {
   }
   assert.deepEqual(errors, []);
   assert.deepEqual((await get("/results")).results, []);
-  console.log("16 modules, 24 scenarios PASS");
+  console.log(
+    process.env.CARDS_ONLY
+      ? "Card tables PASS"
+      : "18 modules, 26 scenarios PASS",
+  );
 }
 (async () => {
   const browser = await chromium.launch({

@@ -196,7 +196,7 @@ class Pack(unittest.TestCase):
                 self.result()
 
     def test_inventory(self):
-        self.assertEqual(len(self.registry.plugins), 16)
+        self.assertEqual(len(self.registry.plugins), 18)
         for key, plugin in self.registry.plugins.items():
             self.assertIn("assets/cover.svg", plugin.files)
             self.assertTrue(plugin.rules)

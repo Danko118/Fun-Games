@@ -1,0 +1,13 @@
+{
+  "id": "durak",
+  "name": "Дурак · Подкидной / Throw-in Durak",
+  "description": "36 карт. Ходит младший козырь. Отбивайтесь и подкидывайте карты того же достоинства. 36 cards. Lowest trump starts. Defend and throw in matching ranks.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 2,
+  "max_players": 6,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}

@@ -1,0 +1,13 @@
+{
+  "id": "poker",
+  "name": "Покер · Техасский холдем / Texas Hold’em",
+  "description": "Две карты на руках, пять общих. Соберите лучшую пятёрку или заберите банк без вскрытия. Two private cards, five community cards. Make the best five-card hand or win without a showdown.",
+  "author": "Danko118",
+  "version": "0.1.0",
+  "kind": "game",
+  "min_players": 2,
+  "max_players": 6,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true
+}
