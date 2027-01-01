@@ -1,0 +1,15 @@
+{
+  "id": "punchline_18",
+  "name": "18+ Карты против всех / 18+ Punchline",
+  "description": "Выберите карту или напишите свой ответ. Судья выбирает смешнейший ответ вслепую. За победу одно очко, судья меняется. Play a card or write your own answer. A rotating judge awards one point for the funniest anonymous answer.",
+  "author": "Danko118",
+  "version": "1.0.0",
+  "kind": "game",
+  "min_players": 3,
+  "max_players": 16,
+  "api_version": 1,
+  "frontend_api_version": 1,
+  "phase_guard": true,
+  "environment_format": 1,
+  "default_environment": "party"
+}

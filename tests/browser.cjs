@@ -57,20 +57,22 @@ async function run(browser) {
     "Кубики",
     "Колесо фортуны",
     "Генератор команд",
+    "18+ Карты против всех",
+    "18+ Король вечеринки",
   ].entries()) {
     console.log(title);
-    const tool = i > 4;
+    const tool = i >= 5 && i <= 7;
     await host.locator(".kindSwitch button").nth(+tool).click();
     await click(host, tool ? "Все инструменты" : "Все игры");
     await host
       .locator(".libraryCard")
-      .filter({ hasText: title })
+      .filter({ hasText: title }).filter(title.startsWith("18+") ? {} : { hasNotText: "18+" })
       .first()
       .click();
     await click(host, tool ? "Запустить инструмент" : "Начать игру");
     await Promise.all(
       all.map((p) =>
-        p.locator(".studio strong").filter({ hasText: title }).waitFor(),
+        p.locator(".studio strong").filter({ hasText: title }).filter(title.startsWith("18+") ? {} : { hasNotText: "18+" }).waitFor(),
       ),
     );
     const play = (p) => p.locator(".studio .play");
@@ -95,8 +97,8 @@ async function run(browser) {
       await click(host, "Показать секрет");
       assert.equal(await host.locator(".secret p").textContent(), secret);
     }
-    if (i === 2) {
-      const custom = "Розовый гусь $&";
+    if (i === 2 || i === 8) {
+      const custom = "Розовый гусь $& " + i;
       const field = play(guests[0]).getByLabel("Свой ответ");
       await field.fill(custom);
       await play(guests[1]).locator("button").first().click();
@@ -124,7 +126,7 @@ async function run(browser) {
       await play(host).locator("canvas").waitFor();
       await play(host).getByText("Кот 3").waitFor();
     }
-    if (i === 4) {
+    if (i === 4 || i === 9) {
       for (const p of players) await play(p).locator("button").first().click();
       await play(tv).getByText(/♛/).waitFor();
     }
@@ -155,7 +157,7 @@ async function run(browser) {
   }
   assert.deepEqual(errors, []);
   assert.deepEqual((await get("/results")).results, []);
-  console.log("8 modules PASS");
+  console.log("10 modules PASS");
 }
 (async () => {
   const browser = await chromium.launch({

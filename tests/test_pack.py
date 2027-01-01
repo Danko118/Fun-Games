@@ -38,8 +38,34 @@ class Pack(unittest.TestCase):
         self.assertEqual(set(value.points), set(self.ctx.players))
         return value
 
+    def test_adult_editions(self):
+        for key in ("crown", "punchline"):
+            adult = self.registry.plugins[key + "_18"]
+            regular = self.registry.plugins[key]
+            self.assertTrue(adult.manifest["name"].startswith("18+ "))
+            self.assertNotIn("18+", regular.manifest["name"])
+            self.start(key + "_18", rounds=1)
+            data = self.ctx.environment
+            for field, rows in data.model_dump().items():
+                original = getattr(regular.environments["party"][1], field)
+                self.assertEqual(len(rows), 64 if field == "answers" else 32)
+                for col in zip(*rows):
+                    self.assertEqual(len(set(col)), len(rows))
+                self.assertFalse(any(row in original for row in rows))
+            if key == "punchline":
+                self.assertTrue(all(a.count("___") == 1 for row in data.items for a in row))
+                self.act("b", "Custom answer")
+                self.act("c", 1)
+                self.act("d", 0)
+                self.act("a", self.state()["choices"].index(["Custom answer"] * 2))
+            else:
+                for voter, target in zip("abcd", "babb"):
+                    self.act(voter, target)
+            self.advance()
+            self.assertEqual(self.result().winners, ["b"])
+
     def test_inventory(self):
-        self.assertEqual(len(self.registry.plugins), 8)
+        self.assertEqual(len(self.registry.plugins), 10)
         for key, plugin in self.registry.plugins.items():
             self.assertIn("assets/cover.svg", plugin.files)
             self.assertTrue(plugin.rules)

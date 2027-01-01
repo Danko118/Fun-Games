@@ -42,3 +42,7 @@ $env:NODE_PATH = "$fun\frontend\node_modules"
 The browser harness adapts the Fun 1.0.0 scenario tests. It uses a temporary library and a loopback server.
 
 [PolyForm Noncommercial 1.0.0](LICENSE)
+
+## Optional 18+ editions
+
+[18+ Punchline](games/punchline_18/rules.md) and [18+ Party Royalty](games/crown_18/rules.md) contain explicit sexual humor and strong language. Skip the two folders ending in `_18` for the original pack. The label does not enforce age restrictions. Public prompts appear on TV.

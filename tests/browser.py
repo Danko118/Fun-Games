@@ -39,7 +39,7 @@ def check():
                 if not thread.is_alive() or time.monotonic() > until:
                     raise RuntimeError("Server did not start")
                 time.sleep(0.01)
-            assert set(games.plugins) == {"fuse","spy","punchline","relayink","crown","fun_dice","wheel","teams"}, games.plugins.keys()
+            assert set(games.plugins) == {"fuse","spy","punchline","relayink","crown","fun_dice","wheel","teams","crown_18","punchline_18"}, games.plugins.keys()
             subprocess.run(["node", "browser.cjs", url], cwd=ROOT / "tests", check=True, timeout=100)
 
         finally:
